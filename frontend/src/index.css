@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #0a0e1a;
+  color: #e2e8f0;
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0e1a; }
+::-webkit-scrollbar-thumb { background: #00ff9d44; border-radius: 3px; }
+
+.neon-border {
+  border: 1px solid #00ff9d44;
+  box-shadow: 0 0 20px #00ff9d11, inset 0 0 20px #00ff9d05;
+}
+
+.neon-glow  { text-shadow: 0 0 20px #00ff9d, 0 0 40px #00ff9d88; }
+.cyber-glow { text-shadow: 0 0 20px #0ff,    0 0 40px #0ff8; }
+
+.card {
+  background: #111827;
+  border: 1px solid #1e2a3a;
+  border-radius: 12px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  border-color: #00ff9d44;
+  box-shadow: 0 0 30px #00ff9d11;
+}
+
+.btn-neon {
+  background: linear-gradient(135deg, #00ff9d22, #00ff9d11);
+  border: 1px solid #00ff9d;
+  color: #00ff9d;
+  padding: 10px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  transition: all 0.3s;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+.btn-neon:hover {
+  background: #00ff9d;
+  color: #0a0e1a;
+  box-shadow: 0 0 20px #00ff9d66;
+}
+.btn-neon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@keyframes pulse-neon {
+  0%, 100% { box-shadow: 0 0 5px #00ff9d44; }
+  50%       { box-shadow: 0 0 20px #00ff9d88, 0 0 40px #00ff9d44; }
+}
+.animate-pulse-neon { animation: pulse-neon 2s infinite; }
+
+input, textarea, select {
+  background: #0a0e1a;
+  border: 1px solid #1e2a3a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #00ff9d;
+  box-shadow: 0 0 15px #00ff9d22;
+}
+label {
+  display: block;
+  font-size: 0.75rem;
+  color: #00ff9d;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
